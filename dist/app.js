@@ -1,11 +1,12 @@
 const BOOK='https://www.fresha.com/a/bodies-bali-jl-toya-ning-ii-kabupaten-de-badung-jalan-toya-ning-ii-ishqbvao/all-offer?menu=true&share=true&pId=2752311';
 const WA='https://wa.me/628135973253';
-let lang='en';
+let lang=document.body.dataset.pageLang||'en';
 const languageCodes = ['en', 'fr', 'id', 'ru'];
 const localeIndex = () => languageCodes.indexOf(lang);
 const say = (en, fr, id, ru) => [en, fr, id, ru][localeIndex()];
 const fr = {
   "navTreat": "Nos soins",
+  "navPackages": "Nos forfaits",
   "navVisit": "Nous trouver",
   "book": "Réserver",
   "hero": "Votre corps, notre expertise",
@@ -67,6 +68,7 @@ const fr = {
 const indonesian = {
   "skip": "Lewati ke konten",
   "navTreat": "Perawatan",
+  "navPackages": "Paket",
   "navStudio": "Studio",
   "navReviews": "Ulasan",
   "navFaq": "FAQ",
@@ -124,7 +126,8 @@ const indonesian = {
   "contact": "Kontak"
 };
 
-const russian = {"navTreat": "Наши процедуры", "navVisit": "Как нас найти", "book": "Записаться", "hero": "Ваше тело — наша забота и опыт", "heroText": "BODIES — студия в Улувату, специализирующаяся на лимфодренажном массаже и мадеротерапии. Мы подбираем технику и силу нажатия с учётом ваших пожеланий.", "explore": "Наши процедуры", "intro": "Место только для вас", "introText": "Позвольте себе замедлиться, расслабиться и посвятить немного времени себе.", "p1": "В руках профессионалов", "p1Text": "Наши специалисты обучены лимфодренажному массажу и мадеротерапии. Они подбирают технику с учётом потребностей вашего тела.", "p2": "Приятные мелочи", "p2Text": "Приветственный напиток, ванночка для ног перед процедурой и освежающий напиток после неё, чтобы продлить приятный момент.", "p3": "В вашем ритме", "p3Text": "Мы встречаем вас в уютной обстановке и внимательно выслушиваем ваши пожелания. Ваш комфорт для нас на первом месте.", "treatTitle": "Наши процедуры", "lymph": "Лимфодренажный массаж", "sculpt": "Моделирующие процедуры", "addonTitle": "Продлите сеанс", "chooseTitle": "Какая процедура вам подойдёт?", "c1": "Меня беспокоит отёчность", "c2": "Я ищу моделирующую процедуру", "c3": "Я ищу расслабляющий лимфодренажный массаж", "c4": "Я хочу уделить особое внимание ягодицам", "talk": "Сомневаетесь? Мы поможем вам выбрать процедуру.", "faqTitle": "Перед визитом", "visitTitle": "BODIES - Madero &amp; Massage", "directions": "Маршрут в Google Картах", "hours": "Пн–сб: 10:00–20:00<br>Вс: закрыто", "bookHeader": "Записаться", "skip": "Перейти к содержанию", "navStudio": "Наша студия", "studioTitle": "Тёплый приём", "studioText": "По прибытии мы предложим вам напиток и ванночку для ног. Перед процедурой мы обсудим ваши пожелания, зоны, которым стоит уделить особое внимание, и комфортную для вас силу нажатия.", "planVisit": "Подготовиться к визиту", "reviewLink": "Отзывы на Fresha", "appleDirections": "Маршрут в Картах Apple", "packageTitle": "Пакеты процедур", "navReviews": "Отзывы", "reviewsTitle": "Лучше всего о нас расскажут наши клиенты", "reviewsCount": "Google · <strong>5,0 / 5</strong> · 300+ отзывов", "freshaCount": "Fresha · <strong>5,0 / 5</strong> · 100+ оценок", "reviewLetizia": "<q>такая внимательная, умелая и искренне заботливая</q>", "reviewNext": "Следующий отзыв", "reviewPause": "Пауза", "reviewPlay": "Продолжить", "reviewMuhammed": "<q>Она была очень профессиональна, а сила нажатия во время массажа — идеальной.</q>", "reviewLucy": "<q>Очень расслабляющий сеанс в красивом и спокойном месте.</q>", "reviewYuliya": "<q>Прекрасное место для лимфодренажного массажа.</q>", "reviewMadero": "Madero Therapy · Google", "reviewHarmony": "Lymphatic Harmony · Google", "reviewLymph": "Лимфодренажный массаж · Google", "reviewsNote": "Фрагменты отзывов из Google и Fresha в переводе на русский язык.", "allGoogleReviews": "Отзывы в Google", "faceNote": "Наши основные процедуры предназначены для тела. Уход за лицом доступен в качестве <a class=\"text-link\" href=\"#treatment-add-ons\">дополнительной процедуры</a>.", "addonCombine": "Дополнительные процедуры длятся 20 минут и доступны только вместе с процедурой для тела. К сеансу можно добавить одну или несколько таких процедур. Отдельная запись на них недоступна.", "navFaq": "Вопросы и ответы", "contact": "Контакты"};
+const russian = {"navTreat": "Наши процедуры",
+  "navPackages": "Пакеты", "navVisit": "Как нас найти", "book": "Записаться", "hero": "Ваше тело — наша забота и опыт", "heroText": "BODIES — студия в Улувату, специализирующаяся на лимфодренажном массаже и мадеротерапии. Мы подбираем технику и силу нажатия с учётом ваших пожеланий.", "explore": "Наши процедуры", "intro": "Место только для вас", "introText": "Позвольте себе замедлиться, расслабиться и посвятить немного времени себе.", "p1": "В руках профессионалов", "p1Text": "Наши специалисты обучены лимфодренажному массажу и мадеротерапии. Они подбирают технику с учётом потребностей вашего тела.", "p2": "Приятные мелочи", "p2Text": "Приветственный напиток, ванночка для ног перед процедурой и освежающий напиток после неё, чтобы продлить приятный момент.", "p3": "В вашем ритме", "p3Text": "Мы встречаем вас в уютной обстановке и внимательно выслушиваем ваши пожелания. Ваш комфорт для нас на первом месте.", "treatTitle": "Наши процедуры", "lymph": "Лимфодренажный массаж", "sculpt": "Моделирующие процедуры", "addonTitle": "Продлите сеанс", "chooseTitle": "Какая процедура вам подойдёт?", "c1": "Меня беспокоит отёчность", "c2": "Я ищу моделирующую процедуру", "c3": "Я ищу расслабляющий лимфодренажный массаж", "c4": "Я хочу уделить особое внимание ягодицам", "talk": "Сомневаетесь? Мы поможем вам выбрать процедуру.", "faqTitle": "Перед визитом", "visitTitle": "BODIES - Madero &amp; Massage", "directions": "Маршрут в Google Картах", "hours": "Пн–сб: 10:00–20:00<br>Вс: закрыто", "bookHeader": "Записаться", "skip": "Перейти к содержанию", "navStudio": "Наша студия", "studioTitle": "Тёплый приём", "studioText": "По прибытии мы предложим вам напиток и ванночку для ног. Перед процедурой мы обсудим ваши пожелания, зоны, которым стоит уделить особое внимание, и комфортную для вас силу нажатия.", "planVisit": "Подготовиться к визиту", "reviewLink": "Отзывы на Fresha", "appleDirections": "Маршрут в Картах Apple", "packageTitle": "Пакеты процедур", "navReviews": "Отзывы", "reviewsTitle": "Лучше всего о нас расскажут наши клиенты", "reviewsCount": "Google · <strong>5,0 / 5</strong> · 300+ отзывов", "freshaCount": "Fresha · <strong>5,0 / 5</strong> · 100+ оценок", "reviewLetizia": "<q>такая внимательная, умелая и искренне заботливая</q>", "reviewNext": "Следующий отзыв", "reviewPause": "Пауза", "reviewPlay": "Продолжить", "reviewMuhammed": "<q>Она была очень профессиональна, а сила нажатия во время массажа — идеальной.</q>", "reviewLucy": "<q>Очень расслабляющий сеанс в красивом и спокойном месте.</q>", "reviewYuliya": "<q>Прекрасное место для лимфодренажного массажа.</q>", "reviewMadero": "Madero Therapy · Google", "reviewHarmony": "Lymphatic Harmony · Google", "reviewLymph": "Лимфодренажный массаж · Google", "reviewsNote": "Фрагменты отзывов из Google и Fresha в переводе на русский язык.", "allGoogleReviews": "Отзывы в Google", "faceNote": "Наши основные процедуры предназначены для тела. Уход за лицом доступен в качестве <a class=\"text-link\" href=\"#treatment-add-ons\">дополнительной процедуры</a>.", "addonCombine": "Дополнительные процедуры длятся 20 минут и доступны только вместе с процедурой для тела. К сеансу можно добавить одну или несколько таких процедур. Отдельная запись на них недоступна.", "navFaq": "Вопросы и ответы", "contact": "Контакты"};
 
 const descriptions={
   welcomeStudioAlt: ['Reception and seating area at BODIES', 'La réception et le coin salon de BODIES', 'Area resepsionis dan ruang tunggu BODIES', "Стойка регистрации и зона отдыха в BODIES"],
@@ -175,15 +178,15 @@ const faqs = [
   ],
   [
     "How do I book or change an appointment?",
-    null,
+    "Comment réserver ou modifier un rendez-vous ?",
     "<p>Book online through Fresha or contact us on WhatsApp. Cancellations and rescheduling requests must be made at least 12 hours before your appointment starts.</p>",
-    null
+    "<p>Réservez en ligne via Fresha ou contactez-nous sur WhatsApp. Les annulations et les demandes de modification doivent nous parvenir au moins 12 heures avant le début du rendez-vous.</p>"
   ],
   [
     "Do you offer treatment packages?",
-    null,
+    "Proposez-vous des forfaits ?",
     "<p>Yes. We offer packages of <strong>3, 5 or 10 sessions</strong>. See <a class=\"text-link\" href=\"#packages\">our packages</a> for prices by treatment and duration.</p>",
-    null
+    "<p>Oui. Nous proposons des forfaits de <strong>3, 5 ou 10 séances</strong>. <a class=\"text-link\" href=\"#packages\">Consultez nos forfaits</a> pour connaître les tarifs selon le soin et la durée.</p>"
   ]
 ];
 const russianFaqs = [["Чем отличаются Slimming и Harmony?", "<p>Обе процедуры направлены на стимуляцию лимфообращения и уменьшение ощущений отёчности и тяжести. Главное различие — в технике.</p><p><strong>Lymphatic Harmony</strong> выполняется с пудрой, мягкими, медленными и точными движениями. Это деликатная расслабляющая процедура.</p><p><strong>Lymphatic Slimming</strong> выполняется с маслом, более динамичными, ритмичными и моделирующими движениями. Такая техника сочетает более активный лимфодренаж с работой над контурами тела.</p>"], ["В чём разница между сеансами на 60 и 90 минут?", "<p>Для <strong>Madero Therapy</strong> 60 минут хватает на одну или две зоны, а 90 минут — на всё тело. В <strong>Lymphatic Slimming</strong> и <strong>Lymphatic Harmony</strong> за 60 минут можно проработать всё тело без акцента на отдельных зонах. На сеансе в 90 минут мы можем уделить больше времени выбранным вами зонам. Уход за лицом доступен как дополнительная процедура.</p>"], ["Как часто можно посещать процедуры?", "<p>Частота сеансов зависит от ваших целей, чувствительности и выбранной процедуры.</p><p><strong>Лимфодренажный массаж.</strong> Можно начать с одного или двух сеансов в неделю, а затем увеличить интервалы в зависимости от ваших потребностей.<br><strong>Мадеротерапия.</strong> Мы рекомендуем один или два сеанса в неделю. В идеале между ними стоит оставлять 48–72 часа, чтобы ткани успели восстановиться.</p><p>Для поддержания результата интервалы между сеансами можно увеличить.</p><p>Наша команда поможет подобрать подходящий для вас график.</p>"], ["Бывает ли больно? Могут ли остаться синяки?", "<p>Во время <strong>Lymphatic Harmony</strong> нажатия мягкие, а во время <strong>Lymphatic Slimming</strong> и <strong>Madero Therapy</strong> — более сильные. Обычно после процедур следов не остаётся, но при чувствительной коже или склонности к синякам они могут появиться. Если вам неприятно, скажите специалисту во время сеанса, чтобы она изменила силу нажатия.</p>"], ["Как подготовиться к процедуре?", "<p><strong>Пейте воду.</strong> Перед сеансом пейте воду и избегайте алкоголя.</p><p><strong>Выбирайте лёгкую пищу.</strong> Избегайте обильной еды непосредственно перед процедурой.</p><p><strong>Расскажите о своих потребностях.</strong> Сообщите нам заранее о проблемах со здоровьем или особых пожеланиях.</p><p><strong>Приходите на 10 минут раньше.</strong> У вас будет время выпить приветственный напиток и расслабиться.</p>"], ["Могут ли мужчины записаться на процедуру?", "<p>Да, наши процедуры доступны всем. Мы подбираем силу нажатия и зоны массажа с учётом ваших потребностей.</p>"], ["Вы проводите процедуры на дому?", "<p>Все процедуры проходят в нашей студии в Унгасане.</p>"], ["Какие способы оплаты вы принимаете?", "<p>Мы принимаем наличные и переводы между местными банками без дополнительной комиссии. При оплате международной картой или онлайн взимается банковская комиссия 3 %. Карты American Express не принимаются.</p>"]];
@@ -280,7 +283,7 @@ function renderFlipCard({id, category, name, photo, description, pricing, answer
         aria-label="${openLabel}" data-open-label="${openLabel}" data-close-label="${closeLabel}"></button>
       <div class="treatment-flip-faces">
         <div class="treatment-flip-front">
-          <img src="assets/${photo}?v=original" alt="" loading="lazy" decoding="async">
+          <img src="/assets/${photo}?v=original" alt="" loading="lazy" decoding="async">
           <div class="treatment-flip-summary">
             ${title}
             <div class="rate-list">${rates}</div>
@@ -392,6 +395,10 @@ function renderGuidance() {
       <p>Notre équipe peut vous conseiller sur la fréquence la plus adaptée à vos besoins.</p>`
     ]);
   }
+  if (i === 0) {
+    questions.unshift(["What’s the difference between Lymphatic Slimming and Lymphatic Harmony?", "<p>Both treatments aim to stimulate lymphatic circulation and ease feelings of swelling and heaviness. The main difference is the technique.</p><p><strong>Lymphatic Harmony</strong> is performed with powder, using soft, slow and precise movements. It is a delicate, relaxing approach.</p><p><strong>Lymphatic Slimming</strong> is performed with oil, using more dynamic, rhythmic and sculpting movements. It is a more stimulating approach to lymphatic drainage, combined with work on the body’s contours.</p>"]);
+    questions.splice(2, 0, ["How often can I have your treatments?", "<p>How often you come depends on your goals, your sensitivity and the treatment you choose.</p><p><strong>Lymphatic drainage</strong>: one to two sessions a week can be considered, then spaced out according to your needs.<br><strong>Madero Therapy</strong>: we suggest one to two sessions a week, ideally leaving 48 to 72 hours between sessions so the tissues can recover.</p><p>For regular maintenance, sessions can be spaced further apart.</p><p>Our team can advise you on the frequency that suits you best.</p>"]);
+  }
   renderAnswerList('questions', i === 3 ? russianFaqs : questions);
 
   const choices = [
@@ -414,6 +421,7 @@ function renderGuidance() {
       <p>Optez pour le Lymphatic Harmony si vous recherchez une approche douce et apaisante, ou pour le Lymphatic Slimming si vous préférez un drainage plus dynamique, associé à des manœuvres sculptantes.</p>`
     ]);
   }
+  if (i === 0) recommendations.splice(1, 0, ['I retain water', "<p>Lymphatic Harmony and Lymphatic Slimming both support lymphatic circulation and can help ease feelings of swelling and heaviness.</p><p>Choose Lymphatic Harmony if you prefer a gentle, soothing approach, or Lymphatic Slimming if you prefer more dynamic drainage combined with sculpting movements.</p>"]);
   if (i === 3) recommendations.splice(1, 0, ["У меня задержка жидкости", "<p>Lymphatic Harmony и Lymphatic Slimming способствуют лимфообращению и могут помочь уменьшить ощущения отёчности и тяжести.</p><p>Выберите Lymphatic Harmony, если вам подходит мягкая и расслабляющая техника, или Lymphatic Slimming, если вы предпочитаете более динамичный лимфодренаж с моделирующими движениями.</p>"]);
   const careTopics = i === 3 ? [["Я недавно перенёс(-ла) операцию", ["После операции ручной лимфодренажный массаж может помочь в восстановлении, способствуя движению лимфы и уменьшая отёки.", "Перед началом сеансов обязательно получите разрешение хирурга. После этого свяжитесь с нами, чтобы мы могли подобрать процедуру с учётом ваших потребностей и рекомендаций врача."]], ["У меня липедема", ["Мягкие, медленные и точные движения ручного лимфодренажного массажа могут помочь уменьшить дискомфорт и ощущение тяжести при липедеме. Мы подбираем силу нажатия с учётом вашей чувствительности и бережно работаем с болезненными зонами.", "Эта процедура служит дополнением к подходящему медицинскому лечению."]]] : i === 2 ? [
     ['Setelah operasi', 'Sebelum memesan, tanyakan kepada dokter bedah apakah pijat lembut sesuai untuk pemulihan Anda dan kapan Anda dapat memulainya. Setelah mendapat persetujuan, hubungi kami untuk membahas pilihan sesi dan area yang perlu dihindari.'],
@@ -598,9 +606,15 @@ function applyLanguage(){
   carouselUpdates.forEach(update => update());
   wireLinks();
 }
+const homePages = {en: '/', fr: '/fr/'};
 document.querySelector('#language').addEventListener('change', event => {
-  lang = event.currentTarget.value;
-  try{localStorage.setItem('bodies-language',lang)}catch{}
+  const next = event.currentTarget.value;
+  try{localStorage.setItem('bodies-language',next)}catch{}
+  if (homePages[next] && location.pathname !== homePages[next]) {
+    location.href = homePages[next] + location.hash;
+    return;
+  }
+  lang = next;
   applyLanguage();
 });
 menu.addEventListener('click',()=>{const open=document.querySelector('#nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));updateMenuLabel(open)});
@@ -608,7 +622,7 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',closeM
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
 try {
   const savedLanguage = localStorage.getItem('bodies-language');
-  if (languageCodes.includes(savedLanguage)) lang = savedLanguage;
+  if (savedLanguage === 'id' || savedLanguage === 'ru') lang = savedLanguage;
 } catch {}
 applyLanguage();
 
